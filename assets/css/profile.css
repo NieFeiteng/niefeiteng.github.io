@@ -41,7 +41,7 @@ h1, h2 {color: var(--ink); font-weight: 550}
 h1 {font-size: 32px; margin-bottom: 10px}
 .wrapper {display: grid; grid-template-columns: 232px minmax(0,1fr); gap: 68px; padding: 56px 0}
 header {position: sticky; top: 28px; padding: 0; align-self: start}
-.image.avatar img {display: block; width: 116px; height: 116px; padding: 0; margin: 8px 0 16px}
+.image.avatar img {display: block; width: 132px; height: 132px; object-fit: cover; object-position: center 20%; padding: 0; margin: 8px 0 16px}
 .position {font-size: 19px}
 .affiliation {color: inherit}
 nav {display: flex; justify-content: center; gap: 17px; margin-top: 14px}
@@ -63,13 +63,55 @@ main h2:not(:first-child) {margin-top: 28px}
 .publications {margin-top: 20px}
 .pub-row {gap: 23px; font-size: 16px; line-height: 1.33; break-inside: avoid; scroll-margin-top: 24px}
 .pub-row + .pub-row {margin-top: 26px}
-.publications ol.bibliography li .abbr {height: auto; margin: 0; padding: 0; flex: 0 0 156px}
-.publications ol.bibliography li .teaser {width: 156px; height: auto; display: block; margin: 0; border: 1px solid #dbe5ee; box-shadow: 0 2px 4px #162c4112}
-.publications ol.bibliography li .abbr abbr {background: #123e65; left: 0; top: 8px; padding: 3px 11px; font-size: 13px; font-weight: 550; box-shadow: none}
+.paper-figure {
+  display: block;
+  position: relative;
+  flex: 0 0 32%;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 32px 6px 8px;
+  box-sizing: border-box;
+  cursor: zoom-in;
+}
+.paper-figure:hover {border-color: var(--accent)}
+.paper-figure .venue {
+  position: absolute;
+  top: 6px;
+  left: -1px;
+  padding: 3px 10px;
+  color: #fff;
+  background: #123e65;
+  border-radius: 0 3px 3px 0;
+  font: 550 13px/1.1 "Crimson Pro", Georgia, serif;
+}
+.paper-figure::after {
+  content: '↗';
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  font: 16px/1.2 sans-serif;
+  color: #325b7a;
+}
+.paper-figure img, .figure-scroll img {display: block; width: 100%; height: auto}
+#figure-viewer {
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 16px 16px;
+  width: min(1200px, 94vw);
+  max-width: none;
+  box-sizing: border-box;
+}
+#figure-viewer::backdrop {background: rgba(9, 21, 38, .76)}
+#figure-viewer form {display: flex; justify-content: end}
+#figure-viewer button {background: none; color: #123e65; cursor: pointer; border: 0; width: 44px; height: 44px; font-size: 28px}
+.figure-scroll {overflow: auto}
+.figure-scroll img {min-width: 760px}
 .publications ol.bibliography li .col-sm-9 {padding: 0}
 .publications ol.bibliography li .title {font-size: 18px; font-weight: 600; line-height: 1.2; margin-bottom: 5px}
 strong {font-weight: 650}
-.periodical {margin-top: 3px; color: var(--muted)}
+.periodical {margin-top: 3px; color: var(--muted); text-wrap: balance}
 .links {display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px}
 .publications ol.bibliography li .links a.btn {border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); padding: 3px 11px; font: 12px/1.4 Arial,sans-serif}
 .publications ol.bibliography li .links a.btn:hover {background: var(--ink); color: var(--global-bg-color); text-decoration: none}
@@ -86,7 +128,7 @@ strong {font-weight: 650}
   .history li {grid-template-columns: 1fr}
   .history .dates {margin-bottom: 3px}
   .pub-row {display: block}
-  .publications ol.bibliography li .abbr {margin-bottom: 13px}
+  .paper-figure {margin-bottom: 13px}
   .publications ol.bibliography li .links a.btn {padding: 6px 15px; font-size: 13px}
   .pub-row + .pub-row {border-top: 1px solid var(--rule); padding-top: 22px}
 }

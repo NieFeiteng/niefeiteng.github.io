@@ -15,7 +15,7 @@
 <body>
   <div class="wrapper">
     <header>
-      <div class="image avatar"><img src="assets/img/avatar.jpg" width="116" height="116" alt=""></div>
+      <div class="image avatar"><img src="assets/img/avatar.jpg" width="132" height="132" alt="Feiteng Nie"></div>
       <h1>Feiteng Nie</h1>
       <div class="position">Ph.D. Student</div>
       <a class="affiliation" href="https://en.whu.edu.cn/">Wuhan University</a>
@@ -44,7 +44,7 @@
         </li>
         <li>
           <time datetime="2025">2025</time>
-          <span>Our paper <a href="#fedapm">FedAPM</a> appeared in the proceedings of <strong>KDD 2025</strong>.</span>
+          <span>Our paper <a href="https://arxiv.org/abs/2506.04672">FedAPM</a> appeared in the proceedings of <strong>KDD 2025</strong>.</span>
         </li>
       </ul>
 
@@ -52,10 +52,10 @@
       <div class="publications">
         <ol class="bibliography">
           <li class="pub-row" id="fedtricd">
-            <div class="abbr">
-              <img class="teaser" src="assets/img/fedtricd.svg" alt="" width="156" height="114">
-              <abbr class="badge">ICDE</abbr>
-            </div>
+            <a class="paper-figure" href="assets/img/fedtricd.svg" aria-label="Enlarge FedTriCD figure">
+              <span class="venue">ICDE 2027</span>
+              <img src="assets/img/fedtricd.svg" width="660" height="191" alt="How two institutions share cluster centers or objective values with a server.">
+            </a>
             <div class="col-sm-9">
               <h3 class="title"><a href="https://arxiv.org/abs/2611.27117">Highly Efficient Vertical Federated Clustering with Triangle-Inequality-based Pruning</a></h3>
               <div class="author"><strong>Feiteng&nbsp;Nie</strong>, Shengkun&nbsp;Zhu, Zepeng&nbsp;Liu, Sheng&nbsp;Wang, Yuan&nbsp;Sun, Zhiyong&nbsp;Peng</div>
@@ -68,10 +68,10 @@
             </div>
           </li>
           <li class="pub-row" id="fabric">
-            <div class="abbr">
-              <img class="teaser" src="assets/img/fabric.svg" alt="" width="156" height="114">
-              <abbr class="badge">ICDE</abbr>
-            </div>
+            <a class="paper-figure" href="assets/img/fabric.svg" aria-label="Enlarge Fabric figure">
+              <span class="venue">ICDE 2027</span>
+              <img src="assets/img/fabric.svg" width="660" height="205" alt="Cluster sizes from two hospitals compared with the balanced solution.">
+            </a>
             <div class="col-sm-9">
               <h3 class="title"><a href="https://arxiv.org/abs/2611.27114">Federated and Balanced <em>k</em>-means: Communication Efficiency, Privacy, and Heterogeneity</a></h3>
               <div class="author"><strong>Feiteng&nbsp;Nie</strong>, Shengkun&nbsp;Zhu, Sheng&nbsp;Wang, Yuan&nbsp;Sun, Feiping&nbsp;Nie, Wei&nbsp;Song, Zhiyong&nbsp;Peng</div>
@@ -83,19 +83,18 @@
               </div>
             </div>
           </li>
-          <li class="pub-row" id="fedapm">
-            <div class="abbr">
-              <img class="teaser" src="assets/img/fedapm.svg" alt="" width="156" height="114">
-              <abbr class="badge">KDD</abbr>
-            </div>
+          <li class="pub-row" id="gpkmeans">
+            <a class="paper-figure" href="assets/img/gpkmeans.svg" aria-label="Enlarge GPKmeans figure">
+              <span class="venue">arXiv</span>
+              <img src="assets/img/gpkmeans.svg" width="660" height="205" alt="Text clustering of refund requests with and without constraints from a language model.">
+            </a>
             <div class="col-sm-9">
-              <h3 class="title"><a href="https://arxiv.org/abs/2506.04672">FedAPM: Federated Learning via ADMM with Partial Model Personalization</a></h3>
-              <div class="author">Shengkun&nbsp;Zhu, <strong>Feiteng&nbsp;Nie</strong>, Jinshan&nbsp;Zeng, Sheng&nbsp;Wang, Yuan&nbsp;Sun, Yuan&nbsp;Yao, Shangfeng&nbsp;Chen, Quanqing&nbsp;Xu, Chuanhui&nbsp;Yang</div>
-              <div class="periodical"><em>ACM SIGKDD Conference on Knowledge Discovery and Data Mining</em>, 2025</div>
+              <h3 class="title"><a href="https://arxiv.org/abs/2610.38605">Efficient Group-Penalty <em>k</em>-means for Text Clustering with Noisy LLM-Generated Constraints</a></h3>
+              <div class="author"><strong>Feiteng&nbsp;Nie</strong>, Yuan&nbsp;Sun, Shengkun&nbsp;Zhu, Sheng&nbsp;Wang, Zhiyong&nbsp;Peng</div>
+              <div class="periodical"><em>arXiv</em>, 2026</div>
               <div class="links">
-                <a class="btn" href="https://arxiv.org/pdf/2506.04672" aria-label="FedAPM PDF">PDF</a>
-                <a class="btn" href="https://github.com/NieFeiteng/FedAPM" aria-label="FedAPM code">Code</a>
-                <a class="btn" href="https://doi.org/10.1145/3711896.3736954" aria-label="FedAPM DOI">DOI</a>
+                <a class="btn" href="https://arxiv.org/pdf/2610.38605" aria-label="GPKmeans PDF">PDF</a>
+                <a class="btn" href="https://arxiv.org/abs/2610.38605" aria-label="GPKmeans on arXiv">arXiv</a>
               </div>
             </div>
           </li>
@@ -135,5 +134,27 @@
       <p class="credit">Based on <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a> by Yaoyao Liu.</p>
     </main>
   </div>
+  <dialog id="figure-viewer" aria-label="Enlarged paper figure">
+    <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+    <div class="figure-scroll"></div>
+  </dialog>
+  <script>
+    const viewer = document.getElementById('figure-viewer');
+    if (viewer.showModal) {
+      for (const link of document.querySelectorAll('.paper-figure')) {
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const panel = viewer.querySelector('.figure-scroll');
+          panel.replaceChildren(link.querySelector('img').cloneNode());
+          viewer.showModal();
+          panel.scrollLeft = 0;
+        });
+      }
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+      });
+    }
+  </script>
 </body>
 </html>

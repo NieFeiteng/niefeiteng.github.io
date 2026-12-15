@@ -50,10 +50,10 @@ nav svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wid
 p {margin-bottom: .75em}
 main h2:not(:first-child) {margin-top: 28px}
 .news, .history {list-style: none; padding: 0; margin: 0}
-.news li {display: grid; grid-template-columns: 3em 1fr; gap: 8px}
+.news li {display: grid; grid-template-columns: 7ch 1fr; gap: 12px}
 .news li + li {margin-top: 5px}
 .news time, .dates {font-variant-numeric: lining-nums tabular-nums; color: var(--muted)}
-.news time {font-weight: 550}
+.news time {font-weight: 550; white-space: nowrap}
 .news a strong {color: inherit}
 .history li {display: grid; grid-template-columns: 1fr auto; column-gap: 12px; break-inside: avoid}
 .history li + li {margin-top: 16px}

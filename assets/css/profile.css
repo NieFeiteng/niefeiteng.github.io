@@ -48,9 +48,20 @@ nav {display: flex; justify-content: center; gap: 17px; margin-top: 14px}
 nav a {display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 16px; padding: 5px 0}
 nav svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round}
 p {margin-bottom: .75em}
-#publications {margin-top: 28px}
+main h2:not(:first-child) {margin-top: 28px}
+.news, .history {list-style: none; padding: 0; margin: 0}
+.news li {display: grid; grid-template-columns: 3em 1fr; gap: 8px}
+.news li + li {margin-top: 5px}
+.news time, .dates {font-variant-numeric: lining-nums tabular-nums; color: var(--muted)}
+.news time {font-weight: 550}
+.news a strong {color: inherit}
+.history li {display: grid; grid-template-columns: 1fr auto; column-gap: 12px; break-inside: avoid}
+.history li + li {margin-top: 16px}
+.history strong {font-size: 18px; color: var(--ink)}
+.history div {grid-column: 1 / -1}
+.dates, .school {color: var(--muted); font-size: 16px}
 .publications {margin-top: 20px}
-.pub-row {gap: 23px; font-size: 16px; line-height: 1.33; break-inside: avoid}
+.pub-row {gap: 23px; font-size: 16px; line-height: 1.33; break-inside: avoid; scroll-margin-top: 24px}
 .pub-row + .pub-row {margin-top: 26px}
 .publications ol.bibliography li .abbr {height: auto; margin: 0; padding: 0; flex: 0 0 156px}
 .publications ol.bibliography li .teaser {width: 156px; height: auto; display: block; margin: 0; border: 1px solid #dbe5ee; box-shadow: 0 2px 4px #162c4112}
@@ -59,7 +70,7 @@ p {margin-bottom: .75em}
 .publications ol.bibliography li .title {font-size: 18px; font-weight: 600; line-height: 1.2; margin-bottom: 5px}
 strong {font-weight: 650}
 .periodical {margin-top: 3px; color: var(--muted)}
-.links {display: flex; gap: 7px; margin-top: 7px}
+.links {display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px}
 .publications ol.bibliography li .links a.btn {border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); padding: 3px 11px; font: 12px/1.4 Arial,sans-serif}
 .publications ol.bibliography li .links a.btn:hover {background: var(--ink); color: var(--global-bg-color); text-decoration: none}
 .credit {font-size: 14px; margin: 30px 0 0; color: var(--muted)}
@@ -72,6 +83,8 @@ strong {font-weight: 650}
   nav {margin-top: 7px}
 }
 @media screen and (max-width: 575px) {
+  .history li {grid-template-columns: 1fr}
+  .history .dates {margin-bottom: 3px}
   .pub-row {display: block}
   .publications ol.bibliography li .abbr {margin-bottom: 13px}
   .publications ol.bibliography li .links a.btn {padding: 6px 15px; font-size: 13px}

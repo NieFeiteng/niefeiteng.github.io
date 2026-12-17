@@ -7,3 +7,11 @@ This site uses the [HTML edition of Minimal Light](https://github.com/yaoyao-liu
 Edit the profile and paper entries in `index.html`. The avatar and illustrative diagrams live in `assets/img/`. Custom styles are in `assets/css/profile.css`.
 
 Run `python3 -m http.server --bind 127.0.0.1 8000` in this directory and open <http://127.0.0.1:8000/> for a local preview. GitHub Pages publishes the root directory of the `main` branch.
+
+## Private visitor map
+
+In [Umami Cloud](https://cloud.umami.is/), use a personal workspace for `niefeiteng.github.io`. Only the public website ID goes in `data-website-id` on the `visits.js` script in `index.html`. Leave it empty to disable analytics. Never add a password, API key or dashboard share link to this repository.
+
+To view the map, create a website board for this site in **Boards**, open **Design**, then add a row and select **Traffic → World map**. Keep both the board and website unshared. See [Umami's board guide](https://docs.umami.is/docs/design-a-board).
+
+The homepage sends a [pageview](https://docs.umami.is/docs/api/sending-stats) on the production domain only. It skips browsers that signal Do Not Track or Global Privacy Control. Umami estimates [approximate location](https://docs.umami.is/docs/metric-definitions) from request information.

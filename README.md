@@ -24,6 +24,10 @@ The player loads audio only on request. Each page load picks a random starting c
 
 The page loads the selected season’s lake photograph from `assets/img/seasons/` and changes it with the player. The photographs come from Pexels · [Spring](https://www.pexels.com/photo/trees-on-the-shore-reflecting-in-the-water-17984388/) · [Summer](https://www.pexels.com/photo/mountains-beside-lake-538509/) · [Autumn](https://www.pexels.com/photo/stunning-autumn-mountain-lake-landscape-30157259/) · [Winter](https://www.pexels.com/photo/snow-covered-mountain-reflected-in-the-lake-19185841/).
 
+### Seasonal animations
+
+Cherry blossoms, fireflies, golden maple leaves and snowflakes follow the selected concerto even before playback starts. The sparkle button toggles animation independently of audio. The browser remembers this choice locally. With reduced motion enabled, the page shows only the still photograph. On narrow screens the animation stays in the photo above the profile.
+
 ### Recording credits
 
 [The Four Seasons (Vivaldi)](https://freemusicarchive.org/music/John_Harrison_with_the_Wichita_State_University_Chamber_Players/The_Four_Seasons_Vivaldi/) by Antonio Vivaldi, performed by John Harrison, violin, and the Wichita State University Chamber Players, conducted by Robert Turizziani. Recorded live at Wiedemann Recital Hall on 6 February 2000. Recording © John Harrison.

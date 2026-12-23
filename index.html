@@ -10,12 +10,15 @@
   <link rel="preload" href="assets/fonts/crimson-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/publications.css">
-  <link rel="stylesheet" href="assets/css/profile.css?v=3">
-  <script defer src="assets/js/music.js?v=4"></script>
+  <link rel="stylesheet" href="assets/css/profile.css?v=4">
+  <link rel="stylesheet" href="assets/css/seasons.css">
+  <script defer src="assets/js/seasons.js"></script>
+  <script defer src="assets/js/music.js?v=5"></script>
   <script defer src="assets/js/visits.js" data-website-id="79465547-0b4a-4301-8c6a-92bd227574ec"></script>
 </head>
 <body>
   <div id="scenery" aria-hidden="true"></div>
+  <div id="season-effects" aria-hidden="true"></div>
   <div class="wrapper">
     <header>
       <div class="image avatar"><img src="assets/img/avatar.jpg" width="132" height="132" alt="Feiteng Nie"></div>
@@ -53,6 +56,13 @@
           </svg>
         </button>
         <input type="range" min="0" max="100" value="20" aria-label="Music volume">
+        <button class="effects-toggle" type="button" hidden aria-label="Seasonal animations" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M10 3c1.2 6.4 2.1 7.6 8 9-5.9 1.4-6.8 2.6-8 9-1.2-6.4-2.1-7.6-8-9 5.9-1.4 6.8-2.6 8-9Z"/>
+            <path d="M19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/>
+            <path class="off" d="M3 3l18 18"/>
+          </svg>
+        </button>
       </div>
       <div class="music-status" role="status"></div>
     </header>

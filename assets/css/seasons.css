@@ -1,0 +1,40 @@
+/* The decorative layer sits between the lake and the profile. */
+#season-effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+#season-effects i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: center / contain no-repeat;
+}
+#season-effects .blossom {background-image: url("../img/seasons/blossom.svg")}
+#season-effects .petal {
+  border-radius: 80% 12% 80% 24%;
+  background: linear-gradient(135deg, #ffdeea, #f083aa);
+}
+#season-effects .maple {background-image: url("../img/seasons/maple.svg")}
+#season-effects .snowflake {background-image: url("../img/seasons/snowflake.svg")}
+#season-effects .snow {
+  border-radius: 50%;
+  background: radial-gradient(#c2e2fb, #8ec4eeb0 45%, transparent 72%);
+}
+#season-effects .firefly {
+  background: radial-gradient(circle, #fffde4 5%, #f7ff7c 10%, #c5d837 15%, #d8ed617d 25%, #bed94a22 50%, transparent 70%);
+}
+@media (prefers-color-scheme: dark) {
+  #season-effects .snow {background: radial-gradient(white, #def2ffcc 40%, transparent 72%)}
+  #season-effects .firefly {
+    background: radial-gradient(circle, white 4%, #fdff9a 8%, #d7ff58bb 16%, #c3ff5244 35%, transparent 70%);
+  }
+}
+@media screen and (max-width: 1000px) {
+  #season-effects {position: absolute; height: 192px; bottom: auto}
+}
+@media print, (prefers-reduced-motion: reduce) {
+  #season-effects, .music .effects-toggle {display: none}
+}

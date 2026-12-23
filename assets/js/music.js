@@ -83,6 +83,7 @@
 
   function showSeason() {
     label.textContent = seasons[index];
+    document.dispatchEvent(new CustomEvent('seasonchange', { detail: seasons[index] }));
     showLandscape(seasons[index]);
     next.title = 'Next: ' + seasons[(index + 1) % seasons.length];
     next.setAttribute('aria-label', next.title);

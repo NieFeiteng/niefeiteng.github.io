@@ -18,7 +18,11 @@ The homepage sends a [pageview](https://docs.umami.is/docs/api/sending-stats) on
 
 ## Background music
 
-The player loads audio only on request. Each page load picks a random starting concerto. When browser storage is available, the player saves just the previous starting season locally to avoid repeating it on the next visit. From that point the music follows Spring → Summer → Autumn → Winter → Spring. Use the next button to change seasons. Playback starts at 30% volume where supported. On devices with system-managed audio, use the device volume controls.
+The player loads audio only on request. Each page load picks a random starting concerto. When browser storage is available, the player saves just the previous starting season locally to avoid repeating it on the next visit. From that point the music follows Spring → Summer → Autumn → Winter → Spring. Use the next button to change seasons. Playback starts at 20% volume where supported. On devices with system-managed audio, use the device volume controls.
+
+### Seasonal photographs
+
+The page loads the selected season’s lake photograph from `assets/img/seasons/` and changes it with the player. The photographs come from Pexels · [Spring](https://www.pexels.com/photo/trees-on-the-shore-reflecting-in-the-water-17984388/) · [Summer](https://www.pexels.com/photo/mountains-beside-lake-538509/) · [Autumn](https://www.pexels.com/photo/stunning-autumn-mountain-lake-landscape-30157259/) · [Winter](https://www.pexels.com/photo/snow-covered-mountain-reflected-in-the-lake-19185841/).
 
 ### Recording credits
 

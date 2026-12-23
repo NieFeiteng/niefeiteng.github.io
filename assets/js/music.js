@@ -4,6 +4,7 @@
   const toggle = player.querySelector('.music-toggle');
   const label = player.querySelector('.season');
   const next = player.querySelector('.music-next');
+  const scenery = document.getElementById('scenery');
   const seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
   let index = startingSeason();
   const mute = player.querySelector('.music-mute');
@@ -65,8 +66,24 @@
     }
   }
 
+  function showLandscape(season) {
+    const photo = new Image();
+    photo.alt = '';
+    photo.dataset.season = season;
+    photo.decoding = 'async';
+    // Only the current season may replace the photo after a quick series of skips.
+    photo.onload = () => {
+      if (season === seasons[index]) scenery.replaceChildren(photo);
+    };
+    photo.onerror = () => {
+      if (season === seasons[index]) scenery.replaceChildren();
+    };
+    photo.src = 'assets/img/seasons/' + season.toLowerCase() + '.jpg';
+  }
+
   function showSeason() {
     label.textContent = seasons[index];
+    showLandscape(seasons[index]);
     next.title = 'Next: ' + seasons[(index + 1) % seasons.length];
     next.setAttribute('aria-label', next.title);
     syncPlayback();

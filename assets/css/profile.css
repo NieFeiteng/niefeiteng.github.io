@@ -39,7 +39,7 @@ a:hover, a:focus-visible {text-decoration: underline; text-underline-offset: 3px
 a:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
 h1, h2 {color: var(--ink); font-weight: 550}
 h1 {font-size: 32px; margin-bottom: 10px}
-.wrapper {display: grid; grid-template-columns: 232px minmax(0,1fr); gap: 68px; padding: 56px 0}
+.wrapper {position: relative; display: grid; grid-template-columns: 232px minmax(0,1fr); gap: 68px; padding: 56px 0}
 header {position: sticky; top: 28px; padding: 0; align-self: start}
 .image.avatar img {display: block; width: 132px; height: 132px; object-fit: cover; object-position: center 20%; padding: 0; margin: 8px 0 16px}
 .position {font-size: 19px}
@@ -135,6 +135,7 @@ strong {font-weight: 650}
 
 /* Optional soundtrack, tucked under the profile links. */
 .music:not([hidden]) {
+  background: var(--global-bg-color);
   display: flex;
   align-items: center;
   width: fit-content;
@@ -199,6 +200,52 @@ strong {font-weight: 650}
 }
 .music.offscreen.playing .music-toggle span {display: none}
 .music.offscreen.playing .music-toggle svg {width: 44px; height: 44px}
+
+/* Fade the lake into the page before the main text column. */
+#scenery {
+  position: fixed;
+  pointer-events: none;
+  left: 0;
+  bottom: 0;
+  width: min(940px, calc(50% - 186px));
+  height: min(58vh, max(260px, calc(100vh - 365px)), 690px);
+  opacity: .52;
+  --edge: linear-gradient(to right, black, #000e 38%, #0009 62%, transparent 97%);
+  --fade: linear-gradient(to bottom, transparent, #0002 15%, #000b 44%, black 72%);
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+}
+#scenery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+#scenery [data-season="Spring"] {object-position: 42% 52%}
+#scenery [data-season="Summer"] {object-position: 32% 58%}
+#scenery [data-season="Autumn"] {object-position: 41% 49%}
+#scenery [data-season="Winter"] {object-position: 30% 54%}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lake-fade {from {opacity: .35} to {opacity: 1}}
+  #scenery img {animation: lake-fade .32s ease-out}
+}
+@media screen and (min-width: 1001px) and (max-height: 630px) {
+  #scenery {--edge: linear-gradient(to right, black, transparent max(20%, calc(100% - 312px)), #0003)}
+}
+@media screen and (max-width: 1000px) {
+  #scenery {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    height: 205px;
+    --edge: none;
+    --fade: linear-gradient(to bottom, black, #000d 35%, #0003 68%, transparent 92%);
+  }
+  .avatar img {box-shadow: 0 0 0 3px var(--global-bg-color); border-radius: 50%}
+}
 @media print {
-  .music:not([hidden]), .music-status, .music-credit {display: none}
+  .music:not([hidden]), .music-status, .music-credit, #scenery {display: none}
 }

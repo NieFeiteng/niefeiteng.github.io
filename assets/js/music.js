@@ -54,15 +54,28 @@
     syncPlayback();
   }
 
-  async function play() {
+  function startOnClick(event) {
+    if (!event.isTrusted || event.target.closest('.effects-toggle')) return;
+    document.removeEventListener('click', startOnClick);
+    if (track.paused && !track.muted && track.volume > 0 && !track.error) play();
+  }
+
+  async function play({ autoplay = false } = {}) {
+    // An explicit play request also cancels the fallback, even if paused later.
+    document.removeEventListener('click', startOnClick);
     status.textContent = '';
     const file = 'assets/audio/' + seasons[index].toLowerCase() + '.mp3';
     if (track.getAttribute('src') !== file || track.error) track.src = file;
     try {
       await track.play();
     } catch (error) {
-      // A pause or a change of season can cancel a pending play request.
-      if (error.name !== 'AbortError') reportError();
+      if (error.name === 'NotAllowedError') {
+        syncPlayback();
+        if (autoplay) document.addEventListener('click', startOnClick);
+        else status.textContent = 'Allow audio in your browser, then press play.';
+      } else if (error.name !== 'AbortError') {
+        reportError();
+      }
     }
   }
 
@@ -128,4 +141,5 @@
   }
   showSeason();
   player.hidden = false;
+  play({ autoplay: true });
 })();

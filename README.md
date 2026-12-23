@@ -18,7 +18,7 @@ The homepage sends a [pageview](https://docs.umami.is/docs/api/sending-stats) on
 
 ## Background music
 
-The player starts only on request. The four concertos play in order, Spring, Summer, Autumn and Winter, then repeat. Use the next button to select a season. Playback starts at 45% volume where supported. On devices with system-managed audio, use the device volume controls.
+The player loads audio only on request. Each page load picks a random starting concerto. When browser storage is available, the player saves just the previous starting season locally to avoid repeating it on the next visit. From that point the music follows Spring → Summer → Autumn → Winter → Spring. Use the next button to change seasons. Playback starts at 30% volume where supported. On devices with system-managed audio, use the device volume controls.
 
 ### Recording credits
 

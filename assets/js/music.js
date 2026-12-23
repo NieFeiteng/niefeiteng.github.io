@@ -5,10 +5,24 @@
   const label = player.querySelector('.season');
   const next = player.querySelector('.music-next');
   const seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
-  let index = 0;
+  let index = startingSeason();
   const mute = player.querySelector('.music-mute');
   const volume = player.querySelector('input');
   const status = document.querySelector('.music-status');
+
+  function startingSeason() {
+    const key = 'vivaldi.lastStart';
+    try {
+      const last = localStorage.getItem(key);
+      const choices = seasons.filter(season => season !== last);
+      const selected = choices[Math.floor(Math.random() * choices.length)];
+      localStorage.setItem(key, selected);
+      return seasons.indexOf(selected);
+    } catch {
+      // Browsers that block storage still get a random start.
+      return Math.floor(Math.random() * seasons.length);
+    }
+  }
 
   // Some phones manage media volume entirely through the system controls.
   const initialVolume = volume.valueAsNumber / 100;

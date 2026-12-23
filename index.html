@@ -10,8 +10,8 @@
   <link rel="preload" href="assets/fonts/crimson-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/publications.css">
-  <link rel="stylesheet" href="assets/css/profile.css">
-  <script defer src="assets/js/music.js"></script>
+  <link rel="stylesheet" href="assets/css/profile.css?v=2">
+  <script defer src="assets/js/music.js?v=2"></script>
   <script defer src="assets/js/visits.js" data-website-id="79465547-0b4a-4301-8c6a-92bd227574ec"></script>
 </head>
 <body>
@@ -32,14 +32,17 @@
           GitHub
         </a>
       </nav>
-      <div class="music" role="group" aria-label="Background music" hidden>
-        <audio preload="none" loop data-src="assets/audio/east-lake.mp3"></audio>
-        <button class="music-toggle" type="button" aria-label="Play East Lake" title="Play background music">
+      <div class="music" role="group" aria-label="Background music · Vivaldi’s The Four Seasons" hidden>
+        <audio preload="none"></audio>
+        <button class="music-toggle" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path class="play" d="M9 6.5 18 12l-9 5.5Z"/>
             <path class="pause" d="M7.5 6.5h3v11h-3zm6 0h3v11h-3z"/>
           </svg>
-          <span>East Lake</span>
+          <span><span class="season" aria-live="polite">Spring</span><em>Vivaldi</em></span>
+        </button>
+        <button class="music-next" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l11-7zm12 0h2v14h-2z"/></svg>
         </button>
         <button class="music-mute" type="button" aria-label="Mute music" title="Mute music">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -157,6 +160,15 @@
       </ul>
 
       <p class="credit">Based on <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a> by Yaoyao Liu.</p>
+      <details class="music-credit">
+        <summary>Music credits · Vivaldi’s The Four Seasons</summary>
+        <p><a href="https://freemusicarchive.org/music/John_Harrison_with_the_Wichita_State_University_Chamber_Players/The_Four_Seasons_Vivaldi/">The Four Seasons</a>
+          by Antonio Vivaldi, performed by John Harrison and the Wichita State University Chamber Players,
+          conducted by Robert Turizziani. Recording © John Harrison.
+          Each concerto combines three movements, with bass filtering, volume adjustment and faded endings.
+          The original recordings and these edits are licensed under
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+      </details>
     </main>
   </div>
   <dialog id="figure-viewer" aria-label="Enlarged paper figure">

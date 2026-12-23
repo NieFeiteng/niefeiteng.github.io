@@ -18,4 +18,10 @@ The homepage sends a [pageview](https://docs.umami.is/docs/api/sending-stats) on
 
 ## Background music
 
-“East Lake” is an original instrumental with soft keys and a string pad. The site hosts the track as `assets/audio/east-lake.mp3`. The player in `assets/js/music.js` loads the file only when the visitor presses play, then loops it until paused. Volume starts at 45% on browsers that support an adjustable media volume. On other devices, use the system volume controls.
+The player starts only on request. The four concertos play in order, Spring, Summer, Autumn and Winter, then repeat. Use the next button to select a season. Playback starts at 45% volume where supported. On devices with system-managed audio, use the device volume controls.
+
+### Recording credits
+
+[The Four Seasons (Vivaldi)](https://freemusicarchive.org/music/John_Harrison_with_the_Wichita_State_University_Chamber_Players/The_Four_Seasons_Vivaldi/) by Antonio Vivaldi, performed by John Harrison, violin, and the Wichita State University Chamber Players, conducted by Robert Turizziani. Recorded live at Wiedemann Recital Hall on 6 February 2000. Recording © John Harrison.
+
+The original recordings and the MP3s in `assets/audio/` are licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Each file joins the three movements of one concerto in their original order, with a low-cut filter, loudness adjustment and fading at the edges to reduce applause. The audio license applies to these recordings.

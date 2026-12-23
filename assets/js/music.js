@@ -2,6 +2,10 @@
   const player = document.querySelector('.music');
   const track = player.querySelector('audio');
   const toggle = player.querySelector('.music-toggle');
+  const label = player.querySelector('.season');
+  const next = player.querySelector('.music-next');
+  const seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
+  let index = 0;
   const mute = player.querySelector('.music-mute');
   const volume = player.querySelector('input');
   const status = document.querySelector('.music-status');
@@ -18,8 +22,8 @@
   function syncPlayback() {
     const playing = !track.paused && !track.error;
     player.classList.toggle('playing', playing);
-    toggle.setAttribute('aria-label', playing ? 'Pause East Lake' : 'Play East Lake');
-    toggle.title = playing ? 'Pause background music' : 'Play background music';
+    toggle.title = (playing ? 'Pause ' : 'Play ') + seasons[index] + ' by Vivaldi';
+    toggle.setAttribute('aria-label', toggle.title);
   }
 
   function syncVolume() {
@@ -35,20 +39,38 @@
     syncPlayback();
   }
 
-  toggle.addEventListener('click', async () => {
-    if (!track.paused && !track.error) {
-      track.pause();
-      return;
-    }
+  async function play() {
     status.textContent = '';
-    if (!track.src || track.error) track.src = track.dataset.src;
+    const file = 'assets/audio/' + seasons[index].toLowerCase() + '.mp3';
+    if (track.getAttribute('src') !== file || track.error) track.src = file;
     try {
       await track.play();
     } catch (error) {
-      // Pausing before playback starts cancels the pending play request.
+      // A pause or a change of season can cancel a pending play request.
       if (error.name !== 'AbortError') reportError();
     }
+  }
+
+  function showSeason() {
+    label.textContent = seasons[index];
+    next.title = 'Next: ' + seasons[(index + 1) % seasons.length];
+    next.setAttribute('aria-label', next.title);
+    syncPlayback();
+  }
+
+  function advance(keepPlaying) {
+    index = (index + 1) % seasons.length;
+    status.textContent = '';
+    showSeason();
+    if (keepPlaying) play();
+  }
+
+  toggle.addEventListener('click', () => {
+    if (track.paused || track.error) play();
+    else track.pause();
   });
+  next.addEventListener('click', () => advance(!track.paused && !track.error));
+  track.addEventListener('ended', () => advance(true));
   mute.addEventListener('click', () => {
     if (!volume.hidden && track.volume === 0) {
       track.volume = initialVolume;
@@ -72,5 +94,6 @@
       player.classList.toggle('offscreen', !entry.isIntersecting);
     }).observe(player);
   }
+  showSeason();
   player.hidden = false;
 })();

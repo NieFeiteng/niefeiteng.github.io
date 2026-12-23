@@ -15,3 +15,7 @@ In [Umami Cloud](https://cloud.umami.is/), use a personal workspace for `niefeit
 To view the map, create a website board for this site in **Boards**, open **Design**, then add a row and select **Traffic → World map**. Keep both the board and website unshared. See [Umami's board guide](https://docs.umami.is/docs/design-a-board).
 
 The homepage sends a [pageview](https://docs.umami.is/docs/api/sending-stats) on the production domain only. It skips browsers that signal Do Not Track or Global Privacy Control. Umami estimates [approximate location](https://docs.umami.is/docs/metric-definitions) from request information.
+
+## Background music
+
+“East Lake” is an original instrumental with soft keys and a string pad. The site hosts the track as `assets/audio/east-lake.mp3`. The player in `assets/js/music.js` loads the file only when the visitor presses play, then loops it until paused. Volume starts at 45% on browsers that support an adjustable media volume. On other devices, use the system volume controls.

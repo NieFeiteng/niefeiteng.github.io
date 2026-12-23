@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/publications.css">
   <link rel="stylesheet" href="assets/css/profile.css">
+  <script defer src="assets/js/music.js"></script>
   <script defer src="assets/js/visits.js" data-website-id="79465547-0b4a-4301-8c6a-92bd227574ec"></script>
 </head>
 <body>
@@ -31,6 +32,25 @@
           GitHub
         </a>
       </nav>
+      <div class="music" role="group" aria-label="Background music" hidden>
+        <audio preload="none" loop data-src="assets/audio/east-lake.mp3"></audio>
+        <button class="music-toggle" type="button" aria-label="Play East Lake" title="Play background music">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="play" d="M9 6.5 18 12l-9 5.5Z"/>
+            <path class="pause" d="M7.5 6.5h3v11h-3zm6 0h3v11h-3z"/>
+          </svg>
+          <span>East Lake</span>
+        </button>
+        <button class="music-mute" type="button" aria-label="Mute music" title="Mute music">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path class="sound" d="M15 9q3 3 0 6m3-9q6 6 0 12"/>
+            <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+          </svg>
+        </button>
+        <input type="range" min="0" max="100" value="45" aria-label="Music volume">
+      </div>
+      <div class="music-status" role="status"></div>
     </header>
     <main>
       <h2 id="about-me">About Me</h2>
